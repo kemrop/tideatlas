@@ -1,6 +1,6 @@
 # PeptideAtlas
 
-API for listing peptide vendors and their certificates of analysis (COAs). Built with Express 5, TypeScript, and Zod. Data is served from in-memory files in `src/data`; vendors were imported from [TriedRx](https://triedrx.com/vendors/) (1,934 vendors).
+API for listing peptide vendors and their certificates of analysis (COAs). Built with Express 5, TypeScript, and Zod. Data is served from in-memory files in `src/data`.
 
 ## Prerequisites
 
