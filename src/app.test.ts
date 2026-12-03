@@ -18,7 +18,7 @@ describe("GET /vendors", () => {
     const expected = vendors.filter((v) => v.peptideIds.includes("kpv"));
     expect(res.body.total).toBe(expected.length);
     expect(res.body.data.map((v: { id: string }) => v.id)).toContain(
-      "aavant-research",
+      "example-peptide-labs",
     );
   });
 
@@ -28,7 +28,7 @@ describe("GET /vendors", () => {
       vendors.filter((v) => v.coaAvailability !== "none").length,
     );
     expect(withCoa.body.data.map((v: { id: string }) => v.id)).toContain(
-      "aavant-research",
+      "example-peptide-labs",
     );
     const without = await request(app).get("/vendors?hasCoa=false");
     expect(without.body.total).toBe(vendors.length - withCoa.body.total);
@@ -43,9 +43,9 @@ describe("GET /vendors", () => {
 
 describe("GET /vendors/:id", () => {
   it("returns a vendor", async () => {
-    const res = await request(app).get("/vendors/aavant-research");
+    const res = await request(app).get("/vendors/example-peptide-labs");
     expect(res.status).toBe(200);
-    expect(res.body.data.name).toBe("Aavant Research");
+    expect(res.body.data.name).toBe("Example Peptide Labs");
   });
 
   it("returns 404 for unknown vendor", async () => {
@@ -57,7 +57,7 @@ describe("GET /vendors/:id", () => {
 describe("GET /vendors/:id/coas", () => {
   it("lists COAs for a known vendor", async () => {
     const res = await request(app).get(
-      "/vendors/aavant-research/coas?peptide=kpv",
+      "/vendors/example-peptide-labs/coas?peptide=kpv",
     );
     expect(res.status).toBe(200);
     expect(res.body.data).toEqual([]);

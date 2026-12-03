@@ -12,7 +12,7 @@
     "lint:ci": "biome ci --error-on-warnings .",
     "fix": "biome check --write ."
   },
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "express": "^5.3.0",
